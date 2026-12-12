@@ -21,9 +21,9 @@ profiles:
   #   content: about_venky.md
   # - align: left
   #   content: about_abhijit.md
-    
+
   # - align: right
-  #   content: about_mandeep.md    
+  #   content: about_mandeep.md
 
   # - align: left
   #   content: graduated.md
