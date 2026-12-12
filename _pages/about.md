@@ -6,7 +6,7 @@ subtitle: <a href='#'>Assistant professor at Stockholm University</a>
 
 profile:
   align: right
-  image: venky.jpg
+  image: venktesh_photo.jpg
   image_circular: false # crops the image to make it circular
   more_info: >
     <p></p>
