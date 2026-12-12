@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Create a new blog post in _posts/ with distill-style front matter.
+# Usage: bin/new-post "My post title"
+set -euo pipefail
+
+if [ "$#" -lt 1 ]; then
+  echo 'Usage: bin/new-post "Post title"' >&2
+  exit 1
+fi
+
+title="$*"
+slug=$(printf '%s' "$title" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')
+if [ -z "$slug" ]; then
+  echo "The title needs at least one letter or digit." >&2
+  exit 1
+fi
+
+date_str=$(date +%Y-%m-%d)
+root=$(cd "$(dirname "$0")/.." && pwd)
+file="$root/_posts/${date_str}-${slug}.md"
+
+if [ -e "$file" ]; then
+  echo "Already exists: $file" >&2
+  exit 1
+fi
+
+# Escape double quotes so the title stays valid YAML.
+safe_title=${title//\"/\\\"}
+
+mkdir -p "$root/_posts"
+cat > "$file" <<EOF
+---
+layout: distill
+title: "$safe_title"
+description: One sentence that summarises the post for the blog list.
+date: $date_str
+tags: research
+featured: false
+
+authors:
+  - name: Venktesh Viswanathan
+    url: "https://VenkteshV.github.io"
+
+# Optional table of contents. Names must match the section headings below.
+# toc:
+#   - name: Introduction
+
+giscus_comments: false
+---
+
+Write your post here in Markdown.
+EOF
+
+echo "Created ${file#"$root"/}"
