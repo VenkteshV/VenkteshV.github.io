@@ -36,11 +36,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Install Jupyter
-        # The jekyll-jupyter-notebook plugin shells out to the `jupyter` command.
+      - name: Install Jupyter and Node
+        # jekyll-jupyter-notebook shells out to `jupyter`, and htmlcompressor's
+        # JavaScript minifier (uglifier, via execjs) needs a JavaScript runtime.
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends python3-pip
+          apt-get install -y --no-install-recommends python3-pip nodejs
           pip3 install --break-system-packages jupyter nbconvert
       - name: Install gems
         run: |
